@@ -356,7 +356,8 @@ p {
 
 .dialogo{
     position: absolute;
-    top:20%;
+    top: 5%;
+    
     background-color: #f1ecd9;
     padding: 20px;
     border-radius: 20px;
