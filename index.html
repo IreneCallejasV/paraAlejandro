@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title >Felicidades Alejandro</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<canvas id="confeti"></canvas>
+<body>
+    
+    <div class="contenedor" id="contenedor">
+
+        <!-- Fondo oculto -->
+        <div id="fondo" class="elementos-fondo">
+
+            <div class="elemento-fondo sobre1"
+                style="background-image: url('imgs/sobre.png');"
+                onclick="abrirSobre1()"></div>
+
+            <div class="elemento-fondo sello"
+                style="background-image: url('imgs/stamp.png');"
+                onclick="abrirSello()"></div>
+
+            <div class="elemento-fondo flor"
+                style="background-image: url('imgs/flor3.png');"
+                onclick="abrirFlor()"></div>
+
+            <div class="elemento-fondo sobre3"
+                style="background-image: url('imgs/sobre3.png');"
+                onclick="abrirSobre3()"></div>
+
+            <div class="elemento-fondo sobre2"
+                style="background-image: url('imgs/sobre2.png');"
+                onclick="abrirSobre2()"></div>
+
+            <div class="elemento-fondo regalo"
+                style="background-image: url('imgs/regalo.png');"
+                onclick="abrirRegalo()"></div>
+
+        </div>
+        
+
+        <div class="ventanaConf"id="ventanaConf">
+            <p>¿Has abierto el resto de elementos antes?</p>
+            <div class="boton-confirmar" id="botonConfirmar" onclick="abrirFinal()">Sí</div>
+        </div>
+        <div class="ventanaCarta" id="ventanaCarta" onclick="fotofinal()">
+
+            <div class="cara-carta cara-delante">
+                <p style="text-align: left; font-size: 16px; line-height: 1.5;">
+                    <strong>Querido Alejandro,</strong><br>
+                    Probablemente no te acuerdes, pero hace un tiempo me preguntaste que qué me gustaba de ti.<br>
+                    En ese momento te dije un par de cosas, pero no fui capaz de expresar con palabras lo mucho que significa para mí que estés en mi vida.<br>
+                    En casi tres años que he tenido el privilegio de conocerte, he descubierto todas las facetas de ti de las que te he hablado en este regalo y muchas más.
+                    <br>Solo haber compartido todos estos momentos contigo me ha cambiado la vida.<br>
+                    Has conseguido que aprecie hasta tus manías y defectos, porque tú hiciste lo mismo con los míos.<br>
+                    Yo me pasé mucho tiempo pensando que nadie me iba a querer con esa intensidad nunca, pero tú me has demostrado que sí es posible.<br>
+                    Por estas y por mil cosas más, te quiero muchísimo y me siento afortunada de tenerte en mi vida.<br>
+                    <strong>¡Feliz cumpleaños!</strong>
+                </p>
+            </div>
+
+            <div class="cara-carta cara-detras">
+                <img src="imgs/fotofinal.jpeg" alt="Foto final">
+            </div>
+
+        </div>
+
+        <div class="ventanaArbusto" id="ventanaArbusto" onclick="mostrarPanchito()">
+            
+            <div class="panchito" id="panchito"></div>
+        </div>
+        <div class="dialogo" id="dialogo2"><p>¡Panchito ha salido a saludar y a decirte que eres maravilloso!</p></div>
+        <div class="dialogo"id="dialogo1"><p>Toca para abrir el regalo</p></div>
+
+        <div class="ventanaFlor" id="ventanaFlor">
+            
+            <div class="foto" style="background-image: url('imgs/us1.jpg');width: 225px;min-height: 400px;"></div>
+            <div><p>Me gusta que estés en el grupo que estés, si ves que alguien está apartado hablas con él<br>  e intentas unirle a la conversación.<br> 
+            Siempre haces que todo el mundo se sienta incluído.</p></div>
+        </div>
+
+        <div class="ventanaFresa" id="ventanaFresa">
+            <div class="foto"style="background-image: url('imgs/us2.jpg');width: 300px;min-height: 300px;"></div>
+            <div><p>Me gusta que cuando estoy un poco desanimada, siempre dices alguna tontería para hacerme sonreir, y cuando estoy agobiada me abrazas y me ayudas a calmarme. Siempre eres comprensivo con eso, y te preocupas por la gente a la que quieres.</p></div>
+        </div>
+
+        <div class="ventanaTarta" id="ventanaTarta">
+            <div class="foto"style="background-image: url('imgs/us3.jpg');width: 300px;min-height: 400px;"></div>
+            <div><p>Algo que admiro de ti es que eres una persona muy sociable: te gusta hablar con la gente, y sabes adaptarte a cualquier situación social nueva.</p></div>
+        </div>
+        <div class="ventanaCamara"id="ventanaCamara">
+            <div class="foto"style="background-image: url('imgs/us4.jpg');width: 278px;min-height: 400px;"></div>
+            <div><p>Eres de las personas más trabajadoras que conozco: cuando quieres conseguir algo te enfocas en ello hasta que lo consigues, y aunque a veces te pases de enfocado (con cariño), me gusta eso de ti.</p></div>
+        </div>
+
+        <button id="botonVolver" class="boton-volver"
+                onclick="volverPrincipal()">
+            ← Volver
+        </button>
+
+        <!-- Botón central -->
+        <div class="envoltorioboton">
+            <div class="boton-principal" id="portada" onclick="abrir()">
+            
+            <h1 class="headeralex">¡Felicidades Alejandro!</h1>
+            <p>En honor a tu cumpleaños, he creado esto para contarte las cosas que más me gustan de ti.<br>Pulsa para comenzar</p>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <script src="script.js"></script>
+</body>
+
+
+</html>

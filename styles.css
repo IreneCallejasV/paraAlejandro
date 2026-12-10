@@ -1,0 +1,604 @@
+
+* {
+    box-sizing: border-box;
+}
+@font-face {
+  font-family: myFont; /* set name */
+  src: url("fonts/VerandahReverie_PERSONAL_USE_ONLY.otf"); /* url of the font */
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    
+    background-color: #acbd9c;
+    background-image: url("imgs/fondo2.jpg") ;
+    
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+p {
+    font-family:  Georgia, 'Times New Roman', Times, serif;
+    color:#683b55;
+    text-align: center;
+    align-items: center;
+    font-size: 18px;
+
+}
+.contenedor {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* background: #ddeec1; */
+    overflow: hidden;
+    background-color: #acbd9c;
+    background-image: url("imgs/fondo2.jpg") ;
+    /* background-image: url("imgs/hierba.jpg") ; */
+    
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* FONDO */
+.elementos-fondo {
+    position: absolute;
+    width: 99%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.9);
+
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.elemento {
+    background: #f7dce5;
+    padding: 25px 10px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* Estilo común de todos los elementos */
+.elemento-fondo {
+    height: 200px;
+    
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:contain;
+    padding: 5px 5px;
+    border-radius: 15px;
+    text-align: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+
+
+
+
+.headeralex{
+    font-family: myFont;/*,Verdana, Geneva, Tahoma, sans-serif; */
+    color:#683b55;
+    text-align: center;
+    align-items: center;
+}
+
+.envoltorioboton{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 400px;
+    height: 400px;
+    background-image: url("imgs/btn1.jpg");
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+}
+/* BOTÓN PRINCIPAL */
+.boton-principal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+    height: 250px;
+    
+
+    border: none;
+    border-radius: 30px;
+    background: #f1ecd9;
+    
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* AL ABRIR */
+.contenedor.abierto .boton-principal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+    pointer-events: none;
+}
+
+.contenedor.abierto .envoltorioboton{
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+    pointer-events: none;
+}
+
+.contenedor.abierto .elementos-fondo {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Transición de todos los elementos */
+.elementos-fondo > div {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Cuando se selecciona uno, desaparecen los demás */
+.elementos-fondo.seleccionado > div:not(.activo) {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+}
+
+/* El elemento seleccionado se agranda */
+.elementos-fondo .activo {
+    transform: scale(1.2);
+}
+.fresa .activo{
+    transform: scale(1.2);
+}
+.cesta .activo{
+    transform: scale(1.2);
+}
+.flor .activo{
+    transform: scale(1.2);
+}
+.ventanaFlor{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:1fr 1fr ;
+    gap: 20px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    height: 600px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+
+/* .fotobase{
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+    top: 0%;
+    left: 10%;
+    width: 400px;
+    height: 500px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+} */
+
+.foto{
+    justify-self: center;
+    align-self: center;
+    
+    width: 150px;
+    min-height: 355px;
+    padding: 5px;
+    background-color: #f1ecd9;
+    /* background-image: url("imgs/us1.jpg") ; */
+    
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+}
+
+.ventanaConf{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:1fr 1fr ;
+    gap: 20px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 300px;
+    height: 200px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+
+.ventanaConf.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+.ventanaFlor.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+/* PERSPECTIVA PARA EL GIRO 3D */
+.contenedor {
+    perspective: 1200px;
+}
+
+/* CONTENEDOR DE LA CARTA */
+.ventanaCarta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 400px;
+    height: 600px;
+
+    transform: translate(-50%, -50%) scale(0);
+    transform-style: preserve-3d;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: transform 1s ease, opacity 0.6s ease;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* MOSTRAR LA CARTA */
+.ventanaCarta.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* GIRAR LA CARTA */
+.ventanaCarta.visible.girada {
+    transform: translate(-50%, -50%) rotateY(180deg);
+}
+
+/* ESTILO COMÚN DE LAS DOS CARAS */
+.cara-carta {
+    position: absolute;
+    inset: 0;
+    width: 400px;
+    height: 600px;
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    border-radius: 10px;
+    background-color: #f1ecd9;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+}
+
+/* PARTE DELANTERA: TEXTO */
+.cara-delante {
+    overflow-y: auto;
+}
+
+.cara-delante p {
+    text-align: left;
+    
+}
+
+/* PARTE TRASERA: FOTO */
+.cara-detras {
+    transform: rotateY(180deg);
+    overflow: hidden;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cara-detras img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.dialogo{
+    position: absolute;
+    top:20%;
+    background-color: #f1ecd9;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+    opacity:0;
+    visibility: hidden;
+    transform:  scale(0);
+    
+}
+.dialogo.visible{
+    opacity:1;
+    visibility: visible;
+    transform: scale(1);
+}
+.ventanaArbusto{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    height: 500px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size:contain;
+
+    background-image:url("imgs/regalo.png");
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+
+.ventanaArbusto.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+.ventanaFresa{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:1fr 1fr ;
+    gap: 20px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    height: 600px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+.ventanaCamara{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:1fr 1fr ;
+    gap: 20px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    height: 600px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+
+.ventanaCamara.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+.ventanaTarta{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows:1fr 1fr ;
+    gap: 20px;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    height: 600px;
+    padding: 20px;
+    background-color: #f1ecd9;
+    
+    border-radius: 10px;
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+.ventanaTarta.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.ventanaFresa.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+.panchito{
+    position: absolute;
+    top: 50%;
+    left:25%;
+    transform: translate(-50%, -50%) scale(0);
+
+    width: 400px;
+    min-height: 450px;
+    padding: 20px;
+
+    background-image:url("imgs/panchito-removebg-preview.png");
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.6s ease;
+    z-index: 5;
+}
+
+.panchito.visible{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+@media (max-width: 480px) {
+    .elementos-fondo {
+        width: 90%;
+        gap: 12px;
+    }
+
+    .elemento {
+        min-height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+/* OCULTAR TODOS LOS ICONOS AL ABRIR UNA VENTANA */
+
+.contenedor.detalle-abierto .elementos-fondo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+/* BOTÓN VOLVER */
+
+.boton-volver {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 12px 30px;
+    border: none;
+    border-radius: 20px;
+
+    background-color: #f1ecd9;
+    color: #683b55;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease;
+    z-index: 20;
+}
+
+.boton-confirmar{
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 12px 30px;
+    border: 1px solid #683b55;
+    border-radius: 20px;
+
+    background-color: #d2ec93;
+    color: #683b55;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease;
+    z-index: 20;
+}
+.boton-confirmar.visible{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+/* MOSTRAR BOTÓN VOLVER */
+
+.boton-volver.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#confeti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
